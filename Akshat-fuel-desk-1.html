@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akshat Fuel Desk — Global Energy Trading</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+/* CORE VARIABLES & RESET */
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --gold:#C9A84C;
+  --gold2:#F0C040;
+  --dark:#0A0A0A;
+  --dark2:#111111;
+  --surface:#1A1A1A;
+  --text:#E8E0D0;
+  --muted:#A0A0A0;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--dark);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;font-size:16px;line-height:1.6;}
+
+/* STATIC PROFESSIONAL TICKER */
+.ticker-wrap{position:fixed;top:0;left:0;width:100%;z-index:1000;background:rgba(10,10,10,0.95);border-bottom:1px solid #222;padding:8px 0;backdrop-filter:blur(10px);}
+.ticker-inner{display:flex;gap:40px;animation:tickerMove 30s linear infinite;white-space:nowrap;width:max-content;}
+.ticker-item{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:0.08em;}
+.ticker-label{color:var(--muted);text-transform:uppercase;}
+.ticker-val{color:var(--gold);font-weight:600;}
+.ticker-tag{background:#222;color:#888;padding:2px 6px;border-radius:2px;font-size:9px;margin-left:20px;text-transform:uppercase;letter-spacing:0.1em;}
+@keyframes tickerMove{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* NAV */
+nav{position:fixed;top:40px;left:0;width:100%;z-index:999;padding:16px 60px;display:flex;justify-content:space-between;align-items:center;transition:all 0.4s;}
+nav.scrolled{background:rgba(10,10,10,0.95);backdrop-filter:blur(20px);border-bottom:1px solid #1f1f1f;top:0;padding:12px 60px;}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:0.15em;color:var(--gold);text-decoration:none;}
+.nav-logo span{color:var(--text);}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.3s;font-weight:500;}
+.nav-links a:hover{color:var(--gold);text-shadow:0 0 10px rgba(201,168,76,0.3);}
+.nav-cta{background:var(--gold);color:#000;padding:10px 24px;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;border:none;cursor:pointer;transition:all 0.3s;}
+.nav-cta:hover{background:var(--gold2);box-shadow:0 0 15px rgba(240,192,64,0.4);}
+
+/* HERO */
+#hero{height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 60% 50%, #1a1200 0%, #0A0A0A 70%);}
+.particles{position:absolute;inset:0;overflow:hidden;}
+.particle{position:absolute;width:2px;height:2px;background:var(--gold);border-radius:50%;animation:float linear infinite;box-shadow:0 0 5px var(--gold);}
+@keyframes float{0%{transform:translateY(100vh) translateX(0);opacity:0;}10%{opacity:1;}90%{opacity:0.5;}100%{transform:translateY(-100px) translateX(30px);opacity:0;}}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:900px;padding:0 40px;}
+.hero-eyebrow{font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:24px;}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(70px,12vw,160px);line-height:0.9;letter-spacing:0.02em;}
+.hero-title .gold{color:var(--gold);}
+.hero-sub{color:var(--muted);margin-top:28px;max-width:600px;margin-left:auto;margin-right:auto;}
+.hero-btns{margin-top:40px;display:flex;gap:16px;justify-content:center;}
+.btn-primary{background:var(--gold);color:#000;padding:16px 40px;font-size:13px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;border:none;cursor:pointer;transition:all 0.3s;}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 10px 20px rgba(201,168,76,0.2);}
+.btn-outline{background:transparent;color:var(--gold);padding:16px 40px;font-size:13px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;border:1px solid var(--gold);cursor:pointer;transition:all 0.3s;}
+.btn-outline:hover{background:rgba(201,168,76,0.1);transform:translateY(-2px);}
+
+/* ORIGIN STORY */
+#origin{padding:120px 0;background:var(--dark);}
+.origin-header{text-align:center;padding:0 40px;margin-bottom:80px;}
+.section-eyebrow{font-size:12px;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,6vw,80px);line-height:1;letter-spacing:0.03em;}
+.section-title .gold{color:var(--gold);}
+.timeline{position:relative;max-width:1100px;margin:0 auto;padding:0 40px;}
+.timeline::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,var(--gold),transparent);transform:translateX(-50%);}
+.tl-item{display:grid;grid-template-columns:1fr 80px 1fr;gap:0;margin-bottom:80px;align-items:center;}
+.tl-item:nth-child(even) .tl-content{grid-column:3;grid-row:1;}
+.tl-item:nth-child(even) .tl-dot{grid-column:2;grid-row:1;}
+.tl-dot{width:60px;height:60px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto;background:var(--dark2);position:relative;z-index:2;}
+.tl-content{padding:32px;background:var(--surface);border:1px solid #222;transition:all 0.3s;}
+.tl-content:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,0.5);}
+.tl-year{font-size:12px;letter-spacing:0.25em;color:var(--gold);text-transform:uppercase;margin-bottom:12px;font-weight:600;}
+.tl-name{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:0.05em;margin-bottom:12px;}
+.tl-desc{color:var(--muted);}
+
+/* PROFESSIONAL PRODUCTS GRID */
+#products{padding:120px 0;background:var(--dark2);}
+.prod-grid-wrap{max-width:1200px;margin:0 auto;padding:0 40px;}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px;margin-top:60px;}
+.prod-box{background:var(--dark);border:1px solid #2a2a2a;padding:40px;cursor:pointer;transition:all 0.4s;position:relative;overflow:hidden;}
+.prod-box:hover{border-color:var(--gold);transform:translateY(-5px);box-shadow:0 10px 30px rgba(0,0,0,0.4);}
+.prod-icon{font-size:40px;margin-bottom:24px;transition:transform 0.3s;}
+.prod-box:hover .prod-icon{transform:scale(1.1);}
+.prod-cat{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.prod-title-h3{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:0.05em;margin-bottom:16px;}
+.prod-details{max-height:0;opacity:0;overflow:hidden;transition:all 0.5s ease;margin-top:0;}
+.prod-box.active{background:var(--surface);border-color:var(--gold);}
+.prod-box.active .prod-details{max-height:500px;opacity:1;margin-top:24px;border-top:1px solid #2a2a2a;padding-top:24px;}
+.prod-list-items{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.prod-list-items li{display:flex;align-items:center;gap:12px;color:var(--text);font-size:15px;}
+.prod-list-items li::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;box-shadow:0 0 5px var(--gold);}
+.prod-box-btn{margin-top:24px;background:transparent;color:var(--gold);border:1px solid var(--gold);padding:10px 20px;font-size:11px;text-transform:uppercase;letter-spacing:0.1em;cursor:pointer;transition:all 0.3s;}
+.prod-box-btn:hover{background:var(--gold);color:#000;}
+
+/* NUMBERS */
+#numbers{padding:100px 0;background:var(--dark);}
+.numbers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#1a1a1a;max-width:1200px;margin:0 auto;}
+.num-item{padding:60px 40px;background:var(--dark);text-align:center;transition:background 0.3s;}
+.num-item:hover{background:var(--dark2);}
+.num-val{font-family:'Bebas Neue',sans-serif;font-size:72px;letter-spacing:0.02em;color:var(--gold);line-height:1;}
+.num-suffix{font-size:32px;color:var(--gold);}
+.num-label{font-size:13px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-top:12px;font-weight:500;}
+
+/* WHY US - Restored Section */
+#why{padding:120px 0;background:var(--dark2);}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#222;max-width:1200px;margin:60px auto 0;}
+.why-item{padding:48px 36px;background:var(--dark2);transition:background 0.4s;}
+.why-item:hover{background:var(--surface);}
+.why-num{font-family:'Bebas Neue',sans-serif;font-size:48px;color:#2a2a2a;line-height:1;margin-bottom:16px;}
+.why-icon{font-size:28px;margin-bottom:16px;}
+.why-name{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:0.05em;margin-bottom:16px;}
+.why-desc{color:var(--muted);}
+
+/* INQUIRY FORM */
+#inquiry{padding:120px 0;background:var(--dark);position:relative;overflow:hidden;}
+.inquiry-wrap{max-width:860px;margin:0 auto;padding:0 40px;}
+.inquiry-header{text-align:center;margin-bottom:64px;}
+.form-stepper{background:var(--dark2);border:1px solid #222;}
+.step-bar{display:flex;border-bottom:1px solid #222;}
+.step-tab{flex:1;padding:20px;text-align:center;font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.3s;font-weight:600;}
+.step-tab.active{color:var(--gold);border-bottom-color:var(--gold);background:var(--surface);}
+.step-body{padding:48px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px;}
+.form-group{display:flex;flex-direction:column;gap:10px;}
+.form-group.full{grid-column:1/-1;}
+.form-label{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);font-weight:500;}
+.form-input,.form-select,.form-textarea{background:#111;border:1px solid #2a2a2a;color:var(--text);padding:16px;font-size:15px;font-family:'Inter',sans-serif;outline:none;transition:border-color 0.3s;width:100%;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--gold);box-shadow:0 0 8px rgba(201,168,76,0.2);}
+.form-select{appearance:none;cursor:pointer;}
+.form-textarea{resize:vertical;min-height:120px;}
+.form-submit{background:var(--gold);color:#000;padding:18px 40px;font-size:13px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;border:none;cursor:pointer;width:100%;margin-top:16px;transition:all 0.3s;}
+.form-submit:hover{background:var(--gold2);box-shadow:0 5px 15px rgba(201,168,76,0.3);}
+
+/* WHATSAPP */
+.wa-btn{position:fixed;bottom:32px;right:32px;width:60px;height:60px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:998;cursor:pointer;box-shadow:0 4px 20px rgba(37,211,102,0.4);transition:all 0.3s;text-decoration:none;}
+.wa-btn:hover{transform:scale(1.1);box-shadow:0 6px 30px rgba(37,211,102,0.5);}
+.wa-btn svg{width:32px;height:32px;fill:white;}
+
+/* FOOTER */
+footer{background:var(--dark2);border-top:1px solid #1a1a1a;padding:80px 60px 40px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px;}
+.footer-brand .nav-logo{font-size:28px;}
+.footer-tagline{color:var(--muted);margin-top:16px;max-width:280px;}
+.footer-col h4{font-size:12px;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:24px;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.footer-col ul a{font-size:15px;color:var(--muted);text-decoration:none;transition:color 0.3s;}
+.footer-col ul a:hover{color:var(--text);}
+.footer-bottom{border-top:1px solid #1a1a1a;padding-top:32px;display:flex;justify-content:space-between;align-items:center;}
+.footer-copy{font-size:13px;color:#666;}
+.footer-tagline-bottom{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);}
+
+/* REVEAL ANIMATION */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.8s ease,transform 0.8s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:768px){
+.numbers-grid{grid-template-columns:repeat(2,1fr);}
+.why-grid{grid-template-columns:1fr;}
+.footer-grid{grid-template-columns:1fr;}
+.tl-item{grid-template-columns:1fr;text-align:center;}
+.timeline::before{display:none;}
+.tl-item:nth-child(odd) .tl-content, .tl-item:nth-child(even) .tl-content{grid-column:1;}
+nav{padding:16px 24px;}
+.nav-links{display:none;}
+.form-row{grid-template-columns:1fr;}
+footer{padding:60px 24px 32px;}
+}
+</style>
+</head>
+<body>
+
+<!-- STATIC PROFESSIONAL TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <div class="ticker-item"><span class="ticker-label">Brent Crude</span><span class="ticker-val">$85.40</span></div>
+    <div class="ticker-item"><span class="ticker-label">WTI Crude</span><span class="ticker-val">$82.15</span></div>
+    <div class="ticker-item"><span class="ticker-label">Natural Gas</span><span class="ticker-val">$2.84</span></div>
+    <div class="ticker-item"><span class="ticker-label">Diesel EN590</span><span class="ticker-val">Market Rate</span></div>
+    <div class="ticker-item"><span class="ticker-label">Jet A1</span><span class="ticker-val">Market Rate</span></div>
+    <div class="ticker-item"><span class="ticker-tag">Prices Updated Daily</span></div>
+    <div class="ticker-item"><span class="ticker-label">Brent Crude</span><span class="ticker-val">$85.40</span></div>
+    <div class="ticker-item"><span class="ticker-label">WTI Crude</span><span class="ticker-val">$82.15</span></div>
+    <div class="ticker-item"><span class="ticker-label">Natural Gas</span><span class="ticker-val">$2.84</span></div>
+    <div class="ticker-item"><span class="ticker-label">Diesel EN590</span><span class="ticker-val">Market Rate</span></div>
+    <div class="ticker-item"><span class="ticker-label">Jet A1</span><span class="ticker-val">Market Rate</span></div>
+    <div class="ticker-item"><span class="ticker-tag">Prices Updated Daily</span></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">AKSHAT <span>FUEL DESK</span></a>
+  <ul class="nav-links">
+    <li><a href="#origin">Our Story</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#inquiry">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('inquiry').scrollIntoView({behavior:'smooth'})">Get Quote</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="particles" id="particles"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Global Energy Trading House</div>
+    <h1 class="hero-title">FROM<br><span class="gold">DEPTHS</span><br>TO DESK</h1>
+    <p class="hero-sub">Akshat Fuel Desk connects refineries, traders, and industries across the world. 9 verified sellers. 18+ premium products. Zero compromise.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('inquiry').scrollIntoView({behavior:'smooth'})">Request a Quote</button>
+      <button class="btn-outline" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">View Products</button>
+    </div>
+  </div>
+</section>
+
+<!-- ORIGIN STORY -->
+<section id="origin">
+  <div class="origin-header reveal">
+    <div class="section-eyebrow">The Journey of Fuel</div>
+    <h2 class="section-title">300 MILLION YEARS<br>IN THE <span class="gold">MAKING</span></h2>
+  </div>
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="tl-content">
+        <div class="tl-year">300 Million BC</div>
+        <div class="tl-name">Ancient Life Flourishes</div>
+        <div class="tl-desc">Vast forests, prehistoric seas teeming with marine organisms. Every living creature carries stored solar energy in its carbon bonds.</div>
+      </div>
+      <div class="tl-dot">🌿</div>
+      <div></div>
+    </div>
+    <div class="tl-item reveal">
+      <div></div>
+      <div class="tl-dot">🏭</div>
+      <div class="tl-content">
+        <div class="tl-year">The Refinery</div>
+        <div class="tl-name">Transformed by Science</div>
+        <div class="tl-desc">Crude oil enters massive refineries. Through fractional distillation, it separates into diesel, petrol, jet fuel, and LPG.</div>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-content">
+        <div class="tl-year">Today</div>
+        <div class="tl-name">Akshat Fuel Desk</div>
+        <div class="tl-desc">Connecting verified sellers to buyers worldwide — with transparency, speed, and trust. The journey ends at your desk.</div>
+      </div>
+      <div class="tl-dot">🤝</div>
+      <div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFESSIONAL PRODUCT ACCORDION GRID -->
+<section id="products">
+  <div class="prod-grid-wrap">
+    <div class="origin-header reveal" style="margin-bottom:40px;">
+      <div class="section-eyebrow">Our Portfolio</div>
+      <h2 class="section-title">PREMIUM <span class="gold">COMMODITIES</span></h2>
+      <p style="color:var(--muted);margin-top:16px;">Click on any category to view available products.</p>
+    </div>
+    
+    <div class="prod-grid">
+      <div class="prod-box reveal" onclick="this.classList.toggle('active')">
+        <div class="prod-icon">🛢️</div>
+        <div class="prod-cat">Crude & Heavy Oils</div>
+        <div class="prod-title-h3">Raw Power</div>
+        <p class="why-desc">The foundation of the energy sector, sourced directly from verified global wells.</p>
+        <div class="prod-details">
+          <ul class="prod-list-items">
+            <li>Crude Oil REBCO 51</li>
+            <li>ESPO Blend</li>
+            <li>Virgin D6 Fuel Oil</li>
+            <li>Mazut M100</li>
+          </ul>
+          <button class="prod-box-btn" onclick="event.stopPropagation(); document.getElementById('inquiry').scrollIntoView({behavior:'smooth'})">Inquire Now</button>
+        </div>
+      </div>
+
+      <div class="prod-box reveal" onclick="this.classList.toggle('active')">
+        <div class="prod-icon">⛽</div>
+        <div class="prod-cat">Refined Distillates</div>
+        <div class="prod-title-h3">Diesel & Fuels</div>
+        <p class="why-desc">High-grade refined fuels powering the world's logistics and transport fleets.</p>
+        <div class="prod-details">
+          <ul class="prod-list-items">
+            <li>Diesel EN590 (10ppm/50ppm)</li>
+            <li>Diesel D2 Gas Oil</li>
+            <li>Automotive Gas Oil (AGO)</li>
+            <li>Light Cycle Oil (LCO)</li>
+          </ul>
+          <button class="prod-box-btn" onclick="event.stopPropagation(); document.getElementById('inquiry').scrollIntoView({behavior:'smooth'})">Inquire Now</button>
+        </div>
+      </div>
+
+      <div class="prod-box reveal" onclick="this.classList.toggle('active')">
+        <div class="prod-icon">✈️</div>
+        <div class="prod-cat">Aviation Fuels</div>
+        <div class="prod-title-h3">Flight Grade</div>
+        <p class="why-desc">Strictly tested aviation fuels ensuring safety and performance at 37,000 feet.</p>
+        <div class="prod-details">
+          <ul class="prod-list-items">
+            <li>Jet Fuel A1 (Kerosene-Type)</li>
+            <li>Jet Fuel JP54</li>
+            <li>Aviation Gasoline (AvGas)</li>
+          </ul>
+          <button class="prod-box-btn" onclick="event.stopPropagation(); document.getElementById('inquiry').scrollIntoView({behavior:'smooth'})">Inquire Now</button>
+        </div>
+      </div>
+      
+      <div class="prod-box reveal" onclick="this.classList.toggle('active')">
+        <div class="prod-icon">🔥</div>
+        <div class="prod-cat">Gas Products</div>
+        <div class="prod-title-h3">LPG & LNG</div>
+        <p class="why-desc">Clean-burning gases for industrial heating, manufacturing, and domestic supply.</p>
+        <div class="prod-details">
+          <ul class="prod-list-items">
+            <li>Liquefied Petroleum Gas (LPG)</li>
+            <li>Liquefied Natural Gas (LNG)</li>
+            <li>Propane & Butane Blends</li>
+          </ul>
+          <button class="prod-box-btn" onclick="event.stopPropagation(); document.getElementById('inquiry').scrollIntoView({behavior:'smooth'})">Inquire Now</button>
+        </div>
+      </div>
+      
+      <div class="prod-box reveal" onclick="this.classList.toggle('active')">
+        <div class="prod-icon">🧪</div>
+        <div class="prod-cat">Chemicals & Fertilizers</div>
+        <div class="prod-title-h3">Agriculture</div>
+        <p class="why-desc">Essential raw materials supporting global agriculture and chemical manufacturing.</p>
+        <div class="prod-details">
+          <ul class="prod-list-items">
+            <li>Urea 46% Granular & Prilled</li>
+            <li>DAP Fertilizer</li>
+            <li>Ammonium Nitrate</li>
+            <li>Sulphur</li>
+          </ul>
+          <button class="prod-box-btn" onclick="event.stopPropagation(); document.getElementById('inquiry').scrollIntoView({behavior:'smooth'})">Inquire Now</button>
+        </div>
+      </div>
+      
+      <div class="prod-box reveal" onclick="this.classList.toggle('active')">
+        <div class="prod-icon">🏗️</div>
+        <div class="prod-cat">Specialty Products</div>
+        <div class="prod-title-h3">Base Oils</div>
+        <p class="why-desc">Premium lubricants and construction materials for heavy industry.</p>
+        <div class="prod-details">
+          <ul class="prod-list-items">
+            <li>Base Oil SN 100 / 150 / 500</li>
+            <li>Bitumen 60/70</li>
+            <li>Petroleum Coke</li>
+          </ul>
+          <button class="prod-box-btn" onclick="event.stopPropagation(); document.getElementById('inquiry').scrollIntoView({behavior:'smooth'})">Inquire Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section id="numbers">
+  <div class="numbers-grid reveal">
+    <div class="num-item"><div class="num-val"><span class="count" data-target="9">0</span><span class="num-suffix">+</span></div><div class="num-label">Verified Sellers</div></div>
+    <div class="num-item"><div class="num-val"><span class="count" data-target="18">0</span><span class="num-suffix">+</span></div><div class="num-label">Products Available</div></div>
+    <div class="num-item"><div class="num-val"><span class="count" data-target="3">0</span></div><div class="num-label">Continents Served</div></div>
+    <div class="num-item"><div class="num-val"><span class="count" data-target="0">∞</span></div><div class="num-label">Compromises Made</div></div>
+  </div>
+</section>
+
+<!-- WHY US (Restored) -->
+<section id="why">
+  <div class="origin-header reveal">
+    <div class="section-eyebrow">Why Trade With Us</div>
+    <h2 class="section-title">THE AKSHAT<br><span class="gold">ADVANTAGE</span></h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-item reveal">
+      <div class="why-num">01</div>
+      <div class="why-icon">🔒</div>
+      <div class="why-name">Verified Network</div>
+      <div class="why-desc">Every supplier in our network is thoroughly vetted. We do not guess — we verify. Your supply chain is only as strong as its weakest link.</div>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-num">02</div>
+      <div class="why-icon">⚡</div>
+      <div class="why-name">Market Speed</div>
+      <div class="why-desc">Energy markets move in minutes. We respond fast, negotiate faster, and keep you ahead of price movements.</div>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-num">03</div>
+      <div class="why-icon">🌍</div>
+      <div class="why-name">Global Reach</div>
+      <div class="why-desc">Our seller network spans multiple continents. Crude from Russia, diesel from Europe, or LPG from the Gulf — we have the connection.</div>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-num">04</div>
+      <div class="why-icon">📋</div>
+      <div class="why-name">Clear Process</div>
+      <div class="why-desc">BCL, ICPO, LOI, ASWP — we understand the full documentation language of commodity trading. No learning curve.</div>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-num">05</div>
+      <div class="why-icon">💰</div>
+      <div class="why-name">Best Pricing</div>
+      <div class="why-desc">With 9+ sellers for each product, we negotiate the best possible price for your inquiry. Competition means savings for you.</div>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-num">06</div>
+      <div class="why-icon">🤝</div>
+      <div class="why-name">Direct Partners</div>
+      <div class="why-desc">You are not a ticket number. Akshat Fuel Desk is built on direct, personal, long-term relationships — the foundation of real trade.</div>
+    </div>
+  </div>
+</section>
+
+<!-- INQUIRY FORM -->
+<section id="inquiry">
+  <div class="inquiry-wrap">
+    <div class="inquiry-header reveal">
+      <div class="section-eyebrow">Start a Trade</div>
+      <h2 class="section-title">SEND YOUR<br><span class="gold">INQUIRY</span></h2>
+      <p style="color:var(--muted);margin-top:16px;">Fill in your requirements and we'll respond with pricing within 24 hours.</p>
+    </div>
+    
+    <form action="https://formspree.io/f/YOUR_ENDPOINT_HERE" method="POST" class="form-stepper reveal" id="tradingForm">
+      <div class="step-bar">
+        <div class="step-tab active" data-step="0">01 — Product</div>
+        <div class="step-tab" data-step="1">02 — Quantity</div>
+        <div class="step-tab" data-step="2">03 — Details</div>
+      </div>
+      <div class="step-body">
+        
+        <div class="step-content" id="step0">
+          <div class="form-row">
+            <div class="form-group full">
+              <label class="form-label">Which product are you looking for?</label>
+              <select name="required_product" class="form-select" id="f-product" required>
+                <option value="">— Select Product —</option>
+                <option value="Crude Oil REBCO">Crude Oil REBCO 51</option>
+                <option value="Diesel EN590">Diesel EN590</option>
+                <option value="Jet Fuel A1">Jet Fuel A1</option>
+                <option value="LPG">LPG / LNG</option>
+                <option value="Urea 46">Urea 46% Granular</option>
+                <option value="Base Oil">Base Oil / Bitumen</option>
+                <option value="Other">Other (Specify in notes)</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="form-submit" onclick="nextStep(1)">Next: Quantity →</button>
+        </div>
+        
+        <div class="step-content" id="step1" style="display:none;">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Quantity Required</label>
+              <input type="text" name="quantity" class="form-input" placeholder="e.g. 50,000">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Unit</label>
+              <select name="unit" class="form-select">
+                <option value="MT">Metric Tons (MT)</option>
+                <option value="BBL">Barrels (BBL)</option>
+                <option value="Gallons">Gallons</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Delivery Port / Destination</label>
+              <input type="text" name="destination_port" class="form-input" placeholder="e.g. CIF Rotterdam / FOB Houston">
+            </div>
+          </div>
+          <button type="button" class="form-submit" onclick="nextStep(2)">Next: Your Details →</button>
+        </div>
+        
+        <div class="step-content" id="step2" style="display:none;">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Your Name</label>
+              <input type="text" name="client_name" class="form-input" placeholder="Full Name" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Company Name</label>
+              <input type="text" name="company_name" class="form-input" placeholder="Company / Organization" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input type="email" name="email" class="form-input" placeholder="your@email.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">WhatsApp / Phone</label>
+              <input type="tel" name="phone" class="form-input" placeholder="+91 XXXXX XXXXX">
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Additional Notes / Procedures</label>
+              <textarea name="notes" class="form-textarea" placeholder="Procedure preference (ICPO, BCL, LOI), inspection requirements..."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="form-submit">Submit Inquiry — We'll Respond in 24hrs ✓</button>
+        </div>
+        
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#hero" class="nav-logo">AKSHAT <span>FUEL DESK</span></a>
+      <p class="footer-tagline">From the depths of the Earth to the engines of the world. Connecting verified energy suppliers to buyers worldwide.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="https://wa.me/917027263443?text=Hi%20Akshat,%20I%20would%20like%20to%20inquire%20about%20a%20product." target="_blank">WhatsApp</a></li>
+        <li><a href="mailto:Akshat.fueldesk@zohomail.in">Email Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Akshat Fuel Desk. All rights reserved.</span>
+    <span class="footer-tagline-bottom">Powering Industries Worldwide</span>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a href="https://wa.me/917027263443?text=Hi%20Akshat,%20I%20have%20an%20inquiry%20regarding%20Fuel%20Desk." class="wa-btn" target="_blank" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+// PARTICLES (Restored)
+const pWrap=document.getElementById('particles');
+if(pWrap){
+  for(let i=0;i<30;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    p.style.cssText=`left:${Math.random()*100}%;width:${1+Math.random()*2}px;height:${1+Math.random()*2}px;animation-delay:${Math.random()*8}s;animation-duration:${6+Math.random()*8}s;opacity:${0.3+Math.random()*0.5}`;
+    pWrap.appendChild(p);
+  }
+}
+
+// NAV SCROLL
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>50);
+});
+
+// REVEAL ON SCROLL
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// COUNT UP
+const countObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const els=e.target.querySelectorAll('.count');
+      els.forEach(el=>{
+        const t=+el.dataset.target;
+        if(!t)return;
+        let c=0;const step=t/40;
+        const iv=setInterval(()=>{c=Math.min(c+step,t);el.textContent=Math.floor(c);if(c>=t)clearInterval(iv);},30);
+      });
+      countObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.3});
+document.querySelectorAll('.numbers-grid').forEach(el=>countObs.observe(el));
+
+// FORM STEPS LOGIC
+function nextStep(n){
+  document.querySelectorAll('.step-content').forEach(el=>el.style.display='none');
+  document.getElementById('step'+n).style.display='block';
+  document.querySelectorAll('.step-tab').forEach((t,i)=>{
+    if(i<=n){ t.classList.add('active'); } else { t.classList.remove('active'); }
+  });
+}
+document.querySelectorAll('.step-tab').forEach((t, index)=>{
+  t.addEventListener('click',()=>nextStep(index));
+});
+</script>
+</body>
+</html>
